@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CambioPulse — Painel de Cotações & Conversão</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>CambioPulse</h1>
+        <p>Monitoramento cambial e conversão em tempo real • C# (.NET) + AwesomeAPI</p>
+      </div>
+      <div class="status-badge">
+        <span id="apiDot" class="dot"></span>
+        <span id="apiStatusText">Verificando API...</span>
+      </div>
+    </header>
+
+    <!-- Cards de cotações rápidas -->
+    <section class="ticker-grid" id="tickerGrid">
+      <div class="ticker-card" data-pair="USD-BRL">
+        <div class="ticker-header">
+          <span class="ticker-pair">USD / BRL</span>
+          <span class="ticker-pct" id="pct-USD-BRL">--</span>
+        </div>
+        <div class="ticker-price" id="price-USD-BRL">Carregando...</div>
+        <div class="ticker-sub" id="sub-USD-BRL">Dólar Americano</div>
+      </div>
+
+      <div class="ticker-card" data-pair="EUR-BRL">
+        <div class="ticker-header">
+          <span class="ticker-pair">EUR / BRL</span>
+          <span class="ticker-pct" id="pct-EUR-BRL">--</span>
+        </div>
+        <div class="ticker-price" id="price-EUR-BRL">Carregando...</div>
+        <div class="ticker-sub" id="sub-EUR-BRL">Euro</div>
+      </div>
+
+      <div class="ticker-card" data-pair="BTC-BRL">
+        <div class="ticker-header">
+          <span class="ticker-pair">BTC / BRL</span>
+          <span class="ticker-pct" id="pct-BTC-BRL">--</span>
+        </div>
+        <div class="ticker-price" id="price-BTC-BRL">Carregando...</div>
+        <div class="ticker-sub" id="sub-BTC-BRL">Bitcoin</div>
+      </div>
+    </section>
+
+    <!-- Conversor Principal -->
+    <section class="card">
+      <h2>Conversor de Moedas</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pairSelect">Par de Moedas</label>
+          <select id="pairSelect">
+            <option value="USD-BRL">USD-BRL — Dólar Americano / Real</option>
+            <option value="EUR-BRL">EUR-BRL — Euro / Real</option>
+            <option value="BTC-BRL">BTC-BRL — Bitcoin / Real</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="amountInput">Quantidade</label>
+          <input id="amountInput" type="number" step="0.01" value="100" min="0.01" placeholder="Ex: 100.00" />
+        </div>
+
+        <button id="btnConsultar" class="btn-primary" type="button">Converter</button>
+      </div>
+
+      <div id="errorBox" class="error-msg"></div>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-top">
+          <div>
+            <div style="font-size: 0.85rem; color: #94a3b8;" id="resultLabel">Resultado da conversão</div>
+            <div class="result-value" id="resultValue">R$ 0,00</div>
+          </div>
+          <button id="btnCopy" class="btn-copy" type="button">Copiar valor</button>
+        </div>
+        <div class="result-meta" id="resultMeta"></div>
+      </div>
+    </section>
+
+    <!-- Histórico da Sessão -->
+    <section class="card">
+      <h2>Histórico Recente</h2>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">Nenhuma conversão realizada nesta sessão.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
